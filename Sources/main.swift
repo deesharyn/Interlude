@@ -31,6 +31,8 @@ final class Desktop: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigation
   var window: NSWindow!
   var web: WKWebView!
   var loaded = false
+  var testVisual = "{}"
+  var didLeave = false
   var testStep = 0
   func applicationDidFinishLaunching(_ notification: Notification) {
     let main = NSMenu()
@@ -96,8 +98,14 @@ final class Desktop: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigation
     }
   }
   func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+  func applicationDidResignActive(_ notification: Notification) {
+    didLeave = loaded
+  }
   func applicationDidBecomeActive(_ notification: Notification) {
-    if loaded { web.evaluateJavaScript("window.refreshLibrary()") }
+    if loaded {
+      web.evaluateJavaScript(didLeave ? "window.refreshLibrary();window.enterInterlude()" : "window.refreshLibrary()")
+    }
+    didLeave = false
   }
   func webView(
     _ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
@@ -118,6 +126,14 @@ final class Desktop: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigation
     }
     do {
       switch prompt {
+      case "visualLoad":
+        completionHandler(testing ? testVisual : UserDefaults.standard.string(forKey:"homeAppearance") ?? "{}")
+      case "visualSave":
+        if let value = defaultText, value.utf8.count < 4096 {
+          if testing { testVisual = value }
+          else { UserDefaults.standard.set(value, forKey:"homeAppearance") }
+        }
+        completionHandler("ok")
       case "load": completionHandler(try store.read().encoded())
       case "save":
         let library = try Library.parse(defaultText ?? "")
@@ -168,11 +184,19 @@ final class Desktop: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigation
     let script =
       testStep == 0
       ? """
-      (()=>{const q=s=>document.querySelector(s);q('.compose textarea').value='车站测试';q('[data-a=capture]').click();
-      q('[data-a=read]').click();q('.detail [data-a=star]').click();return q('.detail').innerText.includes('车站测试')})()
+      (()=>{const q=s=>document.querySelector(s);const line=()=>q('.filmline').textContent;
+      const seen=new Set();
+      for(let i=0;i<18;i++){if(!line()||!q('.credit').textContent)return false;seen.add(line());q('.changeLine').click()}
+      if(seen.size!==18)return false;
+      const prev=line();window.enterInterlude();if(line()===prev)return false;
+      q('.openStyle').click();q('[value="night"]').click();q('.styleApply').click();
+      const current=line();q('.compose textarea').value='车站测试';q('[data-a=capture]').click();
+      if(line()!==current)return false;q('[data-a=read]').click();q('.detail [data-a=star]').click();return q('.detail').innerText.includes('车站测试')})()
       """
       : """
-      (()=>{const q=s=>document.querySelector(s);q('[data-a=library]').click();
+      (()=>{const q=s=>document.querySelector(s);if(q('#shixidesk').dataset.palette!=='night')return false;
+      const first=q('.filmline').textContent;q('[data-a=library]').click();
+      q('[data-a=home]').click();if(q('.filmline').textContent===first)return false;q('[data-a=library]').click();
       if(document.querySelectorAll('.tile').length!==2 || !q('.marked'))return false;
       q('.tile').click();q('[data-a=remove]').click();q('.modal .primary').click();
       if(document.querySelectorAll('.tile').length!==1)return false;

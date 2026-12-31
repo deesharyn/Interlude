@@ -86,6 +86,7 @@
     q('.today').textContent = new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'}).replace('星期','　星期');
     q('.area').hidden = home;
     q('.landing').hidden = !home;
+    window.landingChange();
     q('.recent').innerHTML =
         data.slice(0, limit)
             .map(

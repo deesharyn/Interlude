@@ -54,3 +54,14 @@ open "build/幕间 Interlude.app"
 - `Sources/Store.swift` 实现数据库事务、校验与备份。
 - `Resources/` 包含本地界面、应用图标与原创矢量插画。
 - `Tests/StoreTests.swift` 测试独立数据库及恢复流程。
+
+## 1.2 首页台词和外观
+
+首页自带 18 部电影的台词短句，离线可用。每次启动、从其他应用切回首页、从库内返回首页或点片名旁的 ↻ 时随机抽取，一轮内不重复。外语台词是中文意译，不同字幕版本的用字可能有差异。台词进度和外观保存在本机偏好设置中，不进入素材库或导出的备份。
+
+在首页右上角点「外观」，先比较跟随系统、暖纸、夜场、银幕四套预设，再微调配色、标题字体、界面图标线宽和切换动效。点「重播动效」预览，点「应用外观」保存，按 Esc 取消。系统减少动态效果设置优先。楷体不可用时回退宋体。
+
+### 台词参考
+
+- [美国电影学会经典台词](https://www.afi.com/afis-100-years-100-movie-quotes/) 和 [The Guardian 经典结尾对白](https://www.theguardian.com/culture/gallery/2012/jan/29/ten-best-last-lines-in-pictures)
+- [《一代宗师》](https://i.ifeng.com/c/8DXtRbBzZG0)、[《无间道》](https://m.thepaper.cn/newsDetail_forward_10997358)、[《人生大事》](https://www.1905.com/mdb/film/2254887/)、[《少林足球》](https://newsdata.uestc.edu.cn/?Id=73170&n=UestcNews.Front.DocumentV2.ArticlePage)、[《重庆森林》](https://xy2.yzz.cn/story/other/201410/875723_6.shtml)、[《海底总动员》](https://books.disney.com/book/just-keep-swimming-with-audio/)

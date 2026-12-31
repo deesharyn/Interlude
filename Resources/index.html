@@ -11,9 +11,9 @@
 <section class="landing">
 <div class="navline row">
 <button class="menu" data-a="menu" aria-label="侧栏">☰</button><div class="wordmark row"><svg width="32" height="34" viewBox="0 0 32 34"><rect y="2" width="31" height="31" rx="8" fill="#275944"/><path stroke="#f6efdc" fill="none" stroke-width="1.8" d="M6 13l19-5M7 17h17v10H7zM9 9l3 3m4-5 3 3M12 17v10"/><circle cx="20" cy="22" r="2" fill="#efb16d"/></svg><span>幕间<small>INTERLUDE</small></span></div>
-<button class="push" data-a="find" title="搜索素材" aria-label="搜索素材"></button><button data-a="prefs" title="偏好设置" aria-label="偏好设置"></button></div>
+<button class="push openStyle" title="试用配色、字体和动效">外观</button><button data-a="find" title="搜索素材" aria-label="搜索素材"></button><button data-a="prefs" title="偏好设置" aria-label="偏好设置"></button></div>
 <div class="desk">
-<div class="greeting"><div class="today"></div><h2>今天，有什么值得记住的？</h2>
+<div class="greeting"><div class="today"></div><h2 class="filmline"></h2><div class="row filmMeta"><span class="credit"></span><button class="changeLine" title="换一句电影台词" aria-label="换一句电影台词">↻</button></div>
 <svg class="landscape" viewBox="0 0 300 155" aria-hidden="true">
 <defs><linearGradient id="fogdesktop"><stop stop-color="currentColor" stop-opacity="0"/><stop offset=".46" stop-color="currentColor" stop-opacity=".19"/><stop offset="1" stop-color="currentColor" stop-opacity=".04"/></linearGradient>
 <g id="treedesktop" fill="currentColor"><path d="M0 0l-4 13 2-1-6 10 4-1-6 9 9-2v6h2v-6l9 2-6-9 4 1-6-10 2 1Z"/></g></defs>
@@ -41,6 +41,19 @@
 <div class="body"><div class="wall"><div class="tools row"></div><div class="results"></div></div><div class="detail"></div></div>
 </div>
 </div>
+<section class="stylePanel" hidden aria-label="外观试衣间">
+  <div class="row"><h2>外观试用</h2><button class="styleClose push" aria-label="取消预览">✕</button></div>
+  <div class="themes">
+    <button value="original">跟随系统</button><button value="paper">暖纸</button>
+    <button value="night">夜场</button><button value="clean">银幕</button>
+  </div>
+  <label>配色<select id="palette"><option value="system">原版 · 跟随系统</option><option value="paper">米白 × 茶棕</option><option value="night">深蓝 × 琥珀</option><option value="clean">雾白 × 靛蓝</option></select></label>
+  <label>标题字体<select id="font"><option value="song">宋体</option><option value="kai">楷体</option><option value="sans">苹方</option></select></label>
+  <label>界面图标<select id="stroke"><option value="normal">标准线条</option><option value="fine">细线条</option><option value="bold">粗线条</option></select></label>
+  <label>切换动效<select id="motion"><option value="classic">原版</option><option value="fade">缓慢淡入</option><option value="slide">轻快上移</option><option value="none">关闭</option></select></label>
+  <div class="styleSample">光落在空着的座位上。</div>
+  <div class="row"><button class="playStyle">重播动效</button><button class="primary styleApply push">应用外观</button></div>
+</section>
 <div class="layer"></div><div class="toast" role="status"></div>
 </div>
-<script src="app.js"></script></body></html>
+<script src="appearance.js"></script><script src="app.js"></script></body></html>
