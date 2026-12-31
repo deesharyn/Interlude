@@ -1,0 +1,9 @@
+build/
+.DS_Store
+*.sqlite*
+*.db*
+*.app/
+*.zip
+Backups/
+*.json
+*.log

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+<title>拾戏</title>
+<link rel="stylesheet" href="style.css">
+<body><div id="shixidesk" aria-label="拾戏素材库">
+
+<div class="frame">
+<aside class="rail" aria-label="素材索引"></aside>
+<section class="landing">
+<div class="navline row">
+<button class="menu" data-a="menu" aria-label="侧栏">☰</button><div class="wordmark row"><svg width="32" height="34" viewBox="0 0 32 34"><rect y="2" width="31" height="31" rx="8" fill="#275944"/><path stroke="#f6efdc" fill="none" stroke-width="1.8" d="M6 13l19-5M7 17h17v10H7zM9 9l3 3m4-5 3 3M12 17v10"/><circle cx="20" cy="22" r="2" fill="#efb16d"/></svg>拾戏</div>
+<button class="push" data-a="find" title="搜索素材" aria-label="搜索素材"></button><button data-a="prefs" title="偏好设置" aria-label="偏好设置"></button></div>
+<div class="desk">
+<div class="greeting"><div class="today"></div><h2>今天，有什么值得记住的？</h2>
+<svg class="landscape" viewBox="0 0 300 155" aria-hidden="true">
+<defs><linearGradient id="fogdesktop"><stop stop-color="currentColor" stop-opacity="0"/><stop offset=".46" stop-color="currentColor" stop-opacity=".19"/><stop offset="1" stop-color="currentColor" stop-opacity=".04"/></linearGradient>
+<g id="treedesktop" fill="currentColor"><path d="M0 0l-4 13 2-1-6 10 4-1-6 9 9-2v6h2v-6l9 2-6-9 4 1-6-10 2 1Z"/></g></defs>
+<circle cx="199" cy="62" r="27" fill="#e4a46c" opacity=".88"/>
+<path d="M0 113Q36 98 61 102T119 88L149 70Q157 65 171 74L211 87 248 67 281 78 300 88V119H0" fill="url(#fogdesktop)"/>
+<path d="M4 120Q44 104 76 111T152 95Q194 71 232 90T297 105L300 120Z" fill="url(#fogdesktop)"/>
+<path d="M32 121Q83 109 112 117L159 112Q194 110 221 100T295 98L280 120Z" fill="url(#fogdesktop)"/>
+<g stroke="currentColor" fill="none" stroke-linecap="round"><path opacity=".4" d="M44 121H273M85 125H180m-45 5h65m18-5h25m-40 10h19m-78 4h23m-59-6h11"/>
+<path d="M83 56q6-1 10 4 1-6 8-8m13-10q4 0 7 3 2-5 7-5m-3 21q3 0 6 3 1-4 6-5"/>
+<path d="M196 117q18-7 42-6l31 5-14 2h-60" fill="currentColor"/>
+<path d="M215 111V98l9-10 10 10v13Z" fill="var(--paper)"/><path d="M224 88h15l10 11h-15Zm10 11h13v13h-13Z" fill="currentColor"/>
+<path d="M221 104h5v7h-5z" fill="#df985a"/>
+<path d="M78 129l5 4h24l6-4q-15 3-35 0Z" fill="currentColor"/><path d="M97 129v-19l-11 17h11"/>
+</g><use href="#treedesktop" x="257" y="79"/><use href="#treedesktop" transform="translate(207 91) scale(.68)"/><use href="#treedesktop" transform="translate(270 90) scale(.76)"/>
+</svg></div>
+<div class="compose">
+<textarea aria-label="快速记录" placeholder="记下一句话、一个人、一个瞬间…" maxlength="20000"></textarea>
+<div class="row"><select aria-label="素材分类"><option>对白</option><option>人物</option><option>动作</option><option>场景</option><option>事件</option><option>念头</option></select><div class="sep"></div><input class="tagin" placeholder="＃ 添加标签" maxlength="55" aria-label="添加标签（空格分隔）"><button class="primary push" data-a="capture" title="收集（⌘ Enter）">收集 <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16L16 4M5 4h11v11"/></svg></button></div></div>
+<div class="row shortcuts"></div>
+<div class="recentHead row"><b>最近拾取</b><button class="push" data-a="library">查看全部　→</button></div>
+<div class="recent"></div></div></section>
+
+<div class="area" hidden>
+<div class="top row"><button class="menu" data-a="menu" aria-label="侧栏">☰</button><label class="search row"><input type="search" placeholder="搜索原话、标签、场景…" aria-label="搜索素材"></label><button class="push" data-a="random" title="随机抽取"></button><button class="primary" data-a="new"></button></div>
+<div class="body"><div class="wall"><div class="tools row"></div><div class="results"></div></div><div class="detail"></div></div>
+</div>
+</div>
+<div class="layer"></div><div class="toast" role="status"></div>
+</div>
+<script src="app.js"></script></body></html>
