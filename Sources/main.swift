@@ -185,9 +185,12 @@ final class Desktop: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigation
       testStep == 0
       ? """
       (()=>{const q=s=>document.querySelector(s);const line=()=>q('.filmline').textContent;
-      const seen=new Set();
-      for(let i=0;i<18;i++){if(!line()||!q('.credit').textContent)return false;seen.add(line());q('.changeLine').click()}
-      if(seen.size!==18)return false;
+      const seen=new Set(), languages=new Set();
+      for(let i=0;i<18;i++){const lang=q('.filmline').lang;
+      if(!line()||!/^《[一-龥。]+》 · [0-9]{4}$/.test(q('.credit').textContent))return false;
+      if(['en','fr'].includes(lang)?/[一-龥]/.test(line()):lang==='ja'?!/[ぁ-ん]/.test(line()):!/[一-龥]/.test(line()))return false;
+      languages.add(lang);seen.add(line());q('.changeLine').click()}
+      if(seen.size!==18||languages.size!==5)return false;
       const prev=line();window.enterInterlude();if(line()===prev)return false;
       q('.openStyle').click();q('[value="night"]').click();q('.styleApply').click();
       const current=line();q('.compose textarea').value='车站测试';q('[data-a=capture]').click();
@@ -219,7 +222,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigation
           webView.reload()
         } else {
           print(
-            "PASS: WKWebView capture, favorite, SQLite, CLI deduplication, reload, trash, project, editor"
+            "PASS: 18 original-language excerpts, Chinese titles, WKWebView capture, favorite, SQLite, CLI deduplication, reload, trash, project, editor"
           )
           try FileManager.default.removeItem(at: folder)
           exit(0)

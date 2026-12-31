@@ -55,13 +55,15 @@ open "build/幕间 Interlude.app"
 - `Resources/` 包含本地界面、应用图标与原创矢量插画。
 - `Tests/StoreTests.swift` 测试独立数据库及恢复流程。
 
-## 1.2 首页台词和外观
+## 1.2.1 首页台词和外观
 
-首页自带 18 部电影的台词短句，离线可用。每次启动、从其他应用切回首页、从库内返回首页或点片名旁的 ↻ 时随机抽取，一轮内不重复。外语台词是中文意译，不同字幕版本的用字可能有差异。台词进度和外观保存在本机偏好设置中，不进入素材库或导出的备份。
+首页自带 18 部电影的台词短句，离线可用。每次启动、从其他应用切回首页、从库内返回首页或点片名旁的 ↻ 时随机抽取，一轮内不重复。台词按片中语言显示，保留普通话、粤语、英语、法语与日语的表达。片名一律用中文。选句依据公开剧本、片段及对白资料，标点和节选断句可能与不同发行版本有差异。台词进度和外观保存在本机偏好设置中，不进入素材库或导出的备份。
 
 在首页右上角点「外观」，先比较跟随系统、暖纸、夜场、银幕四套预设，再微调配色、标题字体、界面图标线宽和切换动效。点「重播动效」预览，点「应用外观」保存，按 Esc 取消。系统减少动态效果设置优先。楷体不可用时回退宋体。
 
 ### 台词参考
 
-- [美国电影学会经典台词](https://www.afi.com/afis-100-years-100-movie-quotes/) 和 [The Guardian 经典结尾对白](https://www.theguardian.com/culture/gallery/2012/jan/29/ten-best-last-lines-in-pictures)
-- [《一代宗师》](https://i.ifeng.com/c/8DXtRbBzZG0)、[《无间道》](https://m.thepaper.cn/newsDetail_forward_10997358)、[《人生大事》](https://www.1905.com/mdb/film/2254887/)、[《少林足球》](https://newsdata.uestc.edu.cn/?Id=73170&n=UestcNews.Front.DocumentV2.ArticlePage)、[《重庆森林》](https://xy2.yzz.cn/story/other/201410/875723_6.shtml)、[《海底总动员》](https://books.disney.com/book/just-keep-swimming-with-audio/)
+- 中文　[一一](https://www.1905.com/mdb/film/46267/) · [春光乍泄](https://hk.thevalue.com/articles/wong-kar-wai-film-director-sothebys-auction-movies-nft) · [霸王别姬](https://www.cuz.edu.cn/info/1481/137231.htm) · [牯岭街少年杀人事件](https://www.mifang.org/yl/cq/p82.html) · [一个都不能少](https://sfj.gz.gov.cn/ztlm/dsxx/content/post_7264989.html)
+- 日语　[情书](https://cinemarche.net/drama/loveletter-ayumi/) · [你的名字。](https://nichiako.com/anime/kiminonahaserif/) · [千与千寻](https://eiga-square.jp/title/sen_to_chihiro_no_kamikakushi/quotes/17)
+- 法语　[广岛之恋](https://www.allocine.fr/film/fichefilm_gen_cfilm%3D3651.html) · [燃烧女子的肖像](https://www.filmscalpel.com/6416-2/) · [雾码头](https://carlottafilms.com/films/quai-des-brumes-le/)
+- 英语　[爱在日落黄昏时](https://www.imdb.com/title/tt0381681/characters/nm0000160/) · [暖暖内含光](https://www.youtube.com/watch?v=xLEva6SCmcw) · [卡萨布兰卡](https://www.afi.com/afis-100-years-100-movie-quotes/) · [迷失东京](https://assets.scriptslug.com/live/pdf/scripts/lost-in-translation-2003.pdf#page=91) · [断背山](https://www.youtube.com/watch?v=nVqgpL3gycU) · [电子情书](https://www.sellingyourscreenplay.com/wp-content/uploads/screenplay/scripts/Youve-Got-Mail.pdf#page=107) · [罗马假日](https://www.italyformovies.com/film-serie-tv-games/detail/6590/roman-holiday)

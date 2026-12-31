@@ -202,3 +202,8 @@ html,body{margin:0;background:#f0efe7}
 #shixidesk[data-motion=none] *{animation:none!important;transition:none!important}
 #shixidesk[data-motion=none] .tile:hover{transform:none}
 @media (prefers-reduced-motion:reduce){#shixidesk *{animation:none!important;transition:none!important}#shixidesk .tile:hover{transform:none}}
+
+#shixidesk .filmline:is(:lang(en),:lang(fr)){letter-spacing:0;word-break:normal;overflow-wrap:normal;hyphens:none}
+#shixidesk:not([data-font=sans]) .filmline:is(:lang(en),:lang(fr)){font-family:Georgia,"Times New Roman",serif;font-weight:400}
+#shixidesk .filmline:lang(ja){font-family:"Hiragino Mincho ProN","YuMincho",serif;line-break:strict}
+#shixidesk[data-font=sans] .filmline:lang(ja){font-family:"Hiragino Sans",sans-serif}
