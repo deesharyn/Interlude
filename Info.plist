@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>app.shixi.writer</string>
-<key>CFBundleExecutable</key><string>Shixi</string>
-<key>CFBundleName</key><string>拾戏</string>
-<key>CFBundleDisplayName</key><string>拾戏</string>
-<key>CFBundleVersion</key><string>1</string>
-<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>CFBundleExecutable</key><string>Interlude</string>
+<key>CFBundleName</key><string>幕间 Interlude</string>
+<key>CFBundleDisplayName</key><string>幕间 Interlude</string>
+<key>CFBundleVersion</key><string>2</string>
+<key>CFBundleShortVersionString</key><string>1.1.0</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>Shixi.icns</string>
 <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>

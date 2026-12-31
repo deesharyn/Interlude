@@ -1,4 +1,6 @@
-# 拾戏 · Shixi
+# 幕间 Interlude
+
+1.1 版更新了应用名称和仓库地址。沿用原有场记板图标、应用标识与数据路径，升级无需迁移素材。
 
 一款给编剧用的本地 Mac 素材库。首页保留索引和快速记录框，进入分类后，卡片与素材详情并排显示。使用 Swift、AppKit、WKWebView 与 SQLite，无需常驻服务。桌面端离线可用。
 
@@ -29,7 +31,7 @@
 应用内没有 AI 模型。可由有本机操作权限的 Codex 在对话中完成分析，通过应用自带命令行入口提交。只将愿意分享给对话服务的内容发到对话中。以下命令会实际新增一条虚构示例，按需运行。
 
 ```sh
-"$HOME/Applications/拾戏.app/Contents/MacOS/Shixi" --add <<'JSON'
+"$HOME/Applications/幕间 Interlude.app/Contents/MacOS/Interlude" --add <<'JSON'
 {"raw":"不用送了，楼道灯是好的。","type":"对白","title":"楼道灯","place":"虚构示例","tags":["告别","克制"],"beat":"说灯亮着，给对方一个留下的理由。","scene":"让送行的人在门口听完最后一层脚步声。","request":"example-staircase-01"}
 JSON
 ```
@@ -43,7 +45,7 @@ JSON
 ```sh
 ./build.sh
 ./test.sh
-open build/拾戏.app
+open "build/幕间 Interlude.app"
 ```
 
 构建产物为本地临时签名，未做 Apple 公证。测试使用临时目录，覆盖真实 WebKit 界面、写入、收藏、回收站、项目关系、命令行请求去重、冲突保护与备份恢复。界面测试需在图形登录会话运行。

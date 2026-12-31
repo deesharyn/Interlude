@@ -22,7 +22,7 @@ do {
   store = try Store(folder)
   if args.contains("--add") {
     let id = try store.add(FileHandle.standardInput.readDataToEndOfFile())
-    print("拾戏 #\(id)")
+    print("幕间 Interlude #\(id)")
     exit(0)
   }
 } catch { fail(error) }
@@ -43,12 +43,12 @@ final class Desktop: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigation
       item.submenu = menu
     }
     appMenu.addItem(
-      withTitle: "关于拾戏", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
+      withTitle: "关于幕间 Interlude", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
       keyEquivalent: "")
     appMenu.addItem(
-      withTitle: "隐藏拾戏", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+      withTitle: "隐藏幕间 Interlude", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
     appMenu.addItem(
-      withTitle: "退出拾戏", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+      withTitle: "退出幕间 Interlude", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
     for (title, key, action) in [
       ("新建素材", "n", "new"), ("搜索素材", "f", "find"), ("首页", "1", "home"), ("全部素材", "2", "library"),
       ("偏好设置", ",", "prefs"),
@@ -73,7 +73,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigation
       contentRect: NSRect(x: 0, y: 0, width: 1120, height: 760),
       styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false
     )
-    window.title = "拾戏"
+    window.title = "幕间 Interlude"
     window.minSize = NSSize(width: 850, height: 600)
     window.contentView = web
     window.center()
@@ -128,7 +128,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigation
       case "export":
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.json]
-        panel.nameFieldStringValue = "拾戏素材库.json"
+        panel.nameFieldStringValue = "幕间 Interlude素材库.json"
         guard panel.runModal() == .OK, let url = panel.url else {
           completionHandler(nil)
           return

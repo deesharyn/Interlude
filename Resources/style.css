@@ -157,3 +157,6 @@ html,body{margin:0;background:#f0efe7}
 #shixidesk .grid .tile:has(.art) .quote{min-height:0}
 #shixidesk .tile .kind{flex-wrap:wrap}
 #shixidesk .tile .kind small{font-size:11px}
+
+#shixidesk :is(.brand,.wordmark){gap:5px;line-height:1.15;padding:0}
+#shixidesk :is(.brand,.wordmark) small{display:block;font:600 9px/1.65 -apple-system,sans-serif;letter-spacing:1.6px;color:var(--pine)}

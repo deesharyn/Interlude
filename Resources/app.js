@@ -172,7 +172,7 @@
             data.filter(x => match(x, v)).length + '</small>',
         !home && view === v ? 'on' : '', v);
     q('.rail').innerHTML =
-        '<div class="brand row"><svg width="32" height="34" viewBox="0 0 32 34"><rect y="2" width="31" height="31" rx="8" fill="#275944"/><path stroke="#f6efdc" fill="none" stroke-width="1.8" d="M6 13l19-5M7 17h17v10H7zM9 9l3 3m4-5 3 3M12 17v10"/><circle cx="20" cy="22" r="2" fill="#efb16d"/></svg>拾戏</div>' +
+        '<div class="brand row"><svg width="32" height="34" viewBox="0 0 32 34"><rect y="2" width="31" height="31" rx="8" fill="#275944"/><path stroke="#f6efdc" fill="none" stroke-width="1.8" d="M6 13l19-5M7 17h17v10H7zM9 9l3 3m4-5 3 3M12 17v10"/><circle cx="20" cy="22" r="2" fill="#efb16d"/></svg><span>幕间<small>INTERLUDE</small></span></div>' +
         btn('home', '首页', ic('house') + '首页', home ? 'on' : '') +
         nav('全部素材', ic('all')) + nav('我的收藏', ic('star')) +
         nav('待整理', ic('inbox')) + '<div class="group">素材分类</div>' +
