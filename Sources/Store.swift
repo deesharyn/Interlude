@@ -18,7 +18,26 @@ struct Entry: Codable {
   var created: Date?
 }
 
+private func validPhoto(_ src: String) -> Bool {
+  let header = "data:image/jpeg;base64,"
+  guard src.hasPrefix(header), src.utf8.count <= 8_000_000,
+        let bytes = Data(base64Encoded: String(src.dropFirst(header.count))) else { return false }
+  return bytes.starts(with: [0xff, 0xd8, 0xff])
+}
+
+struct WallPhoto: Codable {
+  var n: Int?
+  var title: String
+  var src: String?
+  var valid: Bool {
+    if let src { return validPhoto(src) }
+    return (0..<6).contains(n ?? -1)
+  }
+}
+
 struct Library: Codable {
+  var categories: [String]?
+  var album: [WallPhoto]?
   var data: [Entry] = []
   var projects: [String] = []
   var limit = 3
@@ -30,11 +49,20 @@ struct Library: Codable {
   }
   static func parse(_ text: String) throws -> Library {
     let s = try JSONDecoder().decode(Library.self, from: Data(text.utf8))
-    guard s.version == 1, [1, 3, 5].contains(s.limit),
+    let defaults = ["对白", "人物", "动作", "场景", "事件", "念头"]
+    let names = defaults + (s.categories ?? [])
+    let allowed = Set(names)
+    guard allowed.count == names.count,
+      names.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+          !$0.hasPrefix("@") && !["首页","全部素材","我的收藏","待整理"].contains($0) }),
+      s.album.map({ $0.count == 6 && $0.allSatisfy { $0.valid } }) ?? true,
+      s.version == 1, [1, 3, 5].contains(s.limit),
       Set(s.data.map(\.id)).count == s.data.count,
       s.data.allSatisfy({ e in
         e.id > 0 && e.id < 9_007_199_254_740_991
-          && ["对白", "人物", "动作", "场景", "事件", "念头"].contains(e.type)
+          && allowed.contains(e.type)
+          && (["", "sea", "shop", "lift"].contains(e.art ?? "") ||
+            (e.type == "场景" && validPhoto(e.art ?? "")))
           && !e.raw.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
           && e.projects.allSatisfy(s.projects.indices.contains)
       })
@@ -76,6 +104,9 @@ final class Store {
     case SQLITE_DONE: return ""
     default: throw error
     }
+  }
+  func revision() throws -> String {
+    try run("SELECT json_extract(body, '$.revision') FROM library WHERE id=1")
   }
   func read() throws -> Library { try Library.parse(run("SELECT body FROM library WHERE id=1")) }
   private func backup(_ old: Library, forced: Bool) throws {

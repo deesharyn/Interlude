@@ -32,6 +32,28 @@ import Foundation
     } catch {}
     let current = try store.read()
     precondition(current.revision == 3)
-    print("PASS: conflict protection, duplicate requests, backup, restore, rollback")
+    var updated = restored
+    updated.categories = ["道具"]
+    let sample = "data:image/jpeg;base64,/9j/2Q=="
+    updated.album = (0..<6).map { WallPhoto(n: $0, title: "照片", src: sample) }
+    updated.data[0].type = "场景"
+    updated.data[0].art = sample
+    try store.save(updated)
+    let backup = try Library.parse(store.read().encoded())
+    try store.save(restored, restoring: true)
+    try store.save(backup, restoring: true)
+    _ = try store.add(Data(#"{"type":"道具","raw":"钥匙"}"#.utf8))
+    let checked = try store.read()
+    precondition(checked.data[0].type == "道具" && checked.data[1].art == sample)
+    precondition(checked.album?.last?.src == sample)
+    var invalid = checked
+    invalid.data[0].art = sample
+    do {
+      try store.save(invalid)
+      fatalError("non-scene photo accepted")
+    } catch {}
+    let unchanged = try store.read()
+    precondition(unchanged.revision == checked.revision)
+    print("PASS: photos, categories, scene restrictions, conflict protection, duplicate requests, backup, restore, rollback")
   }
 }

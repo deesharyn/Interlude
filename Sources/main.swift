@@ -116,6 +116,21 @@ final class Desktop: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigation
         ? .allow : .cancel)
   }
   func webView(
+    _ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters,
+    initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping ([URL]?) -> Void
+  ) {
+    guard frame.isMainFrame, frame.request.url?.isFileURL == true else {
+      completionHandler(nil)
+      return
+    }
+    let panel = NSOpenPanel()
+    panel.allowedContentTypes = [.jpeg, .png, .webP, UTType(filenameExtension: "avif") ?? .jpeg]
+    panel.canChooseDirectories = false
+    panel.beginSheetModal(for: window) { result in
+      completionHandler(result == .OK ? panel.urls : nil)
+    }
+  }
+  func webView(
     _ webView: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String,
     defaultText: String?, initiatedByFrame frame: WKFrameInfo,
     completionHandler: @escaping (String?) -> Void
@@ -134,7 +149,12 @@ final class Desktop: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigation
           else { UserDefaults.standard.set(value, forKey:"homeAppearance") }
         }
         completionHandler("ok")
-      case "load": completionHandler(try store.read().encoded())
+      case "load":
+        if let expected = defaultText, !expected.isEmpty, try store.revision() == expected {
+          completionHandler("unchanged")
+        } else {
+          completionHandler(try store.read().encoded())
+        }
       case "save":
         let library = try Library.parse(defaultText ?? "")
         completionHandler(String(try store.save(library)))
@@ -181,6 +201,22 @@ final class Desktop: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigation
   func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
     loaded = true
     guard testing else { return }
+    if testStep == 2 {
+      web.evaluateJavaScript("""
+        (()=>{const q=s=>document.querySelector(s);
+          q('.print').click();
+          const wall=q('.largePrint .photo').style.backgroundImage.includes('data:image/jpeg');
+          q('.backDesk').click();q('[data-id="场景"]').click();
+          return wall && !!q('.results img.art') && !!q('[data-id="声音"]')})()
+        """) { value, error in
+        if let error { fail(error) }
+        guard value as? Bool == true else { fail(Problem("配图或分类重载失败")) }
+        print("PASS: WKWebView capture, titles, translations, appearance, favorites, CLI, trash, projects, categories, scene and wall photo round-trip")
+        try? FileManager.default.removeItem(at: folder)
+        exit(0)
+      }
+      return
+    }
     let script =
       testStep == 0
       ? """
@@ -189,15 +225,19 @@ final class Desktop: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigation
       for(let i=0;i<18;i++){const lang=q('.filmline').lang;
       if(!line()||!/^《[一-龥。]+》 · [0-9]{4}$/.test(q('.credit').textContent))return false;
       if(['en','fr'].includes(lang)?/[一-龥]/.test(line()):lang==='ja'?!/[ぁ-ん]/.test(line()):!/[一-龥]/.test(line()))return false;
+      if((lang==='zh-Hans')!==(!q('.translation').textContent))return false;
       languages.add(lang);seen.add(line());q('.changeLine').click()}
-      if(seen.size!==18||languages.size!==5)return false;
+      if(seen.size!==18||languages.size!==4)return false;
       const prev=line();window.enterInterlude();if(line()===prev)return false;
       q('.openStyle').click();q('[value="night"]').click();q('.styleApply').click();
+      q('.print').click();q('.manage').click();q('.legend').value='自检照片';
+      q('.legend').dispatchEvent(new Event('input'));q('.modal .primary').click();q('.backDesk').click();
       const current=line();q('.compose textarea').value='车站测试';q('[data-a=capture]').click();
       if(line()!==current)return false;q('[data-a=read]').click();q('.detail [data-a=star]').click();return q('.detail').innerText.includes('车站测试')})()
       """
       : """
       (()=>{const q=s=>document.querySelector(s);if(q('#shixidesk').dataset.palette!=='night')return false;
+      q('.print').click();if(q('.caption').textContent!=='自检照片')return false;q('.backDesk').click();
       const first=q('.filmline').textContent;q('[data-a=library]').click();
       q('[data-a=home]').click();if(q('.filmline').textContent===first)return false;q('[data-a=library]').click();
       if(document.querySelectorAll('.tile').length!==2 || !q('.marked'))return false;
@@ -206,7 +246,14 @@ final class Desktop: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigation
       q('[data-a=bin]').click();q('[data-a=recover]').click();
       q('[data-a=project]').click();q('.modal input').value='毕业短片';q('.modal .primary').click();
       q('[data-a=new]').click();q('.modal textarea').value='特别对白';q('.modal .primary').click();
-      return q('.detail').innerText.includes('毕业短片') && document.querySelectorAll('.tile').length===3})()
+      if(!q('.detail').innerText.includes('毕业短片') || document.querySelectorAll('.tile').length!==1)return false;
+      q('[data-a=category]').click();q('.modal input').value='声音';q('.modal .primary').click();
+      q('[data-a=new]').click();if(q('.modal select').value!=='声音'||!q('.modal .sceneCover').hidden)return false;
+      q('.modal textarea').value='风铃';q('.modal .primary').click();
+      q('[data-id="场景"]').click();q('[data-a=new]').click();
+      if(q('.modal .sceneCover').hidden)return false;
+      q('.modal textarea').value='雨夜';q('.modal .primary').click();
+      return !!q('.editCover') && document.querySelectorAll('.tile').length===1})()
       """
     web.evaluateJavaScript(script) { result, error in
       if let error = error { fail(error) }
@@ -221,11 +268,40 @@ final class Desktop: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigation
           self.testStep = 1
           webView.reload()
         } else {
-          print(
-            "PASS: 18 original-language excerpts, Chinese titles, WKWebView capture, favorite, SQLite, CLI deduplication, reload, trash, project, editor"
-          )
-          try FileManager.default.removeItem(at: folder)
-          exit(0)
+          let imageTest = """
+          const q=s=>document.querySelector(s);
+          const canvas=document.createElement('canvas');
+          canvas.width=240;canvas.height=120;
+          canvas.getContext('2d').fillRect(0,0,240,120);
+          const blob=await new Promise(done=>canvas.toBlob(done,'image/png'));
+          async function upload(selector){
+          const dt=new DataTransfer();
+          dt.items.add(new File([blob],'test.png',{type:'image/png'}));
+            const input=q(selector);
+            input.files=dt.files;input.dispatchEvent(new Event('change'));
+            for(let i=0;i<100 && q('.modal .primary').disabled;i++)
+              await new Promise(done=>setTimeout(done,20));
+            const tip=q('.modal .coverTip,.modal .photoTip').textContent;
+            q('.modal .primary').click();
+            return tip;
+          }
+          q('.detail [data-a=edit]').click();const detail=await upload('.modal .coverFile');
+          if(!q('.detail img.art'))return 'scene: '+detail;
+          q('[data-a=home]').click();q('.print').click();q('.manage').click();
+          const tip=await upload('.localPic');
+          return q('.largePrint .photo').style.backgroundImage.includes('data:image/jpeg')?'ok':'wall: '+tip;
+          """
+          webView.callAsyncJavaScript(imageTest, arguments: [:], in: nil, in: .page) { result in
+            do {
+              let status = try result.get() as? String ?? "?"
+              guard status == "ok" else { throw Problem("导入图片失败 " + status) }
+              let state = try store.read()
+              guard state.album?.first?.src != nil, state.data.first?.art?.hasPrefix("data:") == true,
+                state.categories == ["声音"] else { throw Problem("图片或分类未保存") }
+              self.testStep = 2
+              webView.reload()
+            } catch { fail(error) }
+          }
         }
       } catch { fail(error) }
     }

@@ -10,44 +10,54 @@
 <aside class="rail" aria-label="素材索引"></aside>
 <section class="landing">
 <div class="navline row">
-<button class="menu" data-a="menu" aria-label="侧栏">☰</button><div class="wordmark row"><svg width="32" height="34" viewBox="0 0 32 34"><rect y="2" width="31" height="31" rx="8" fill="#275944"/><path stroke="#f6efdc" fill="none" stroke-width="1.8" d="M6 13l19-5M7 17h17v10H7zM9 9l3 3m4-5 3 3M12 17v10"/><circle cx="20" cy="22" r="2" fill="#efb16d"/></svg><span>幕间<small>INTERLUDE</small></span></div>
-<button class="push openStyle" title="试用配色、字体和动效">外观</button><button data-a="find" title="搜索素材" aria-label="搜索素材"></button><button data-a="prefs" title="偏好设置" aria-label="偏好设置"></button></div>
+<button class="menu" data-a="menu" aria-label="侧栏">☰</button><div class="wordmark row"><svg width="32" height="34" viewBox="0 0 32 34"><rect y="2" width="31" height="31" rx="8" fill="#275944"/><path stroke="#f6efdc" fill="none" stroke-width="1.8" d="M6 13l19-5M7 17h17v10H7zM9 9l3 3m4-5 3 3M12 17v10"/><circle cx="20" cy="22" r="2" fill="#efb16d"/></svg>幕间</div>
+<span class="today"></span><div class="finder push"><button data-a="find" title="搜索素材" aria-label="搜索素材"></button><input type="search" placeholder="搜索素材" aria-label="首页搜索"></div><button class="cinemaBtn" title="进入幕间模式"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor"><rect x="1" y="3" width="16" height="12" rx="2"/><path d="M7 6l5 3-5 3Z" fill="currentColor"/></svg>幕间模式</button><button class="openStyle">外观</button><button data-a="prefs" title="偏好设置" aria-label="偏好设置"></button></div>
+<div class="stringZone" role="group" aria-label="照片墙">
+<svg class="twine" viewBox="0 0 1000 98" preserveAspectRatio="none" aria-hidden="true">
+<defs><path id="shixideskString" d="M0 10 Q500 141 1000 3"/></defs>
+<g fill="none"><use href="#shixideskString" stroke="#896745" stroke-width="2.4"/><use href="#shixideskString" stroke="#c69c6e" stroke-width="1.65"/><use href="#shixideskString" stroke="#f7ddb2" stroke-width="1.3" stroke-dasharray="1.4 2.6"/></g>
+</svg>
+</div>
+<div class="wallHint">查看照片墙　↗</div>
+<div class="galleryView" inert>
+<div class="galbar row"><button class="backDesk">←　返回首页</button><b>照片墙</b><span class="number muted"></span><button class="manage" type="button">管理照片</button></div>
+<div class="stage"><button class="last" aria-label="上一张">←</button><div class="largePrint"><span class="photo"></span><div class="caption" aria-live="polite"></div></div><button class="following" aria-label="下一张">→</button></div>
+</div>
 <div class="desk">
-<div class="greeting"><div class="today"></div><h2 class="filmline"></h2><div class="row filmMeta"><span class="credit"></span><button class="changeLine" title="换一句电影台词" aria-label="换一句电影台词">↻</button></div>
-<svg class="landscape" viewBox="0 0 300 155" aria-hidden="true">
-<defs><linearGradient id="fogdesktop"><stop stop-color="currentColor" stop-opacity="0"/><stop offset=".46" stop-color="currentColor" stop-opacity=".19"/><stop offset="1" stop-color="currentColor" stop-opacity=".04"/></linearGradient>
-<g id="treedesktop" fill="currentColor"><path d="M0 0l-4 13 2-1-6 10 4-1-6 9 9-2v6h2v-6l9 2-6-9 4 1-6-10 2 1Z"/></g></defs>
-<circle cx="199" cy="62" r="27" fill="#e4a46c" opacity=".88"/>
-<path d="M0 113Q36 98 61 102T119 88L149 70Q157 65 171 74L211 87 248 67 281 78 300 88V119H0" fill="url(#fogdesktop)"/>
-<path d="M4 120Q44 104 76 111T152 95Q194 71 232 90T297 105L300 120Z" fill="url(#fogdesktop)"/>
-<path d="M32 121Q83 109 112 117L159 112Q194 110 221 100T295 98L280 120Z" fill="url(#fogdesktop)"/>
-<g stroke="currentColor" fill="none" stroke-linecap="round"><path opacity=".4" d="M44 121H273M85 125H180m-45 5h65m18-5h25m-40 10h19m-78 4h23m-59-6h11"/>
-<path d="M83 56q6-1 10 4 1-6 8-8m13-10q4 0 7 3 2-5 7-5m-3 21q3 0 6 3 1-4 6-5"/>
-<path d="M196 117q18-7 42-6l31 5-14 2h-60" fill="currentColor"/>
-<path d="M215 111V98l9-10 10 10v13Z" fill="var(--paper)"/><path d="M224 88h15l10 11h-15Zm10 11h13v13h-13Z" fill="currentColor"/>
-<path d="M221 104h5v7h-5z" fill="#df985a"/>
-<path d="M78 129l5 4h24l6-4q-15 3-35 0Z" fill="currentColor"/><path d="M97 129v-19l-11 17h11"/>
-</g><use href="#treedesktop" x="257" y="79"/><use href="#treedesktop" transform="translate(207 91) scale(.68)"/><use href="#treedesktop" transform="translate(270 90) scale(.76)"/>
-</svg></div>
+<div class="greeting"><h2 class="filmline"></h2>
+<div class="creditRow"><span class="credit"></span><span class="translation"></span><button class="swap changeLine" aria-label="换一句" title="换一句">↻</button></div>
+</div>
+<div class="lower">
 <div class="compose">
-<textarea aria-label="快速记录" placeholder="记下一句话、一个人、一个瞬间…" maxlength="20000"></textarea>
+<textarea aria-label="快速记录" placeholder="记下刚才听见的那句话…" maxlength="20000"></textarea>
+<div class="sceneCover" hidden>
+<div class="coverPreview"></div>
+<div class="row"><button class="chooseCover" type="button">＋ 上传配图</button><button class="clearCover push muted" type="button">移除</button></div>
+<small class="coverTip" role="status"></small>
+<input hidden class="coverFile" type="file" accept="image/jpeg,image/png,image/webp" aria-label="选择场景配图">
+</div>
 <div class="row"><select aria-label="素材分类"><option>对白</option><option>人物</option><option>动作</option><option>场景</option><option>事件</option><option>念头</option></select><div class="sep"></div><input class="tagin" placeholder="＃ 添加标签" maxlength="55" aria-label="添加标签（空格分隔）"><button class="primary push" data-a="capture" title="收集（⌘ Enter）">收集 <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16L16 4M5 4h11v11"/></svg></button></div></div>
 <div class="row shortcuts"></div>
 <div class="recentHead row"><b>最近拾取</b><button class="push" data-a="library">查看全部　→</button></div>
-<div class="recent"></div></div></section>
+<div class="recent"></div></div></div></section>
 
 <div class="area" hidden>
 <div class="top row"><button class="menu" data-a="menu" aria-label="侧栏">☰</button><label class="search row"><input type="search" placeholder="搜索原话、标签、场景…" aria-label="搜索素材"></label><button class="push" data-a="random" title="随机抽取"></button><button class="primary" data-a="new"></button></div>
 <div class="body"><div class="wall"><div class="tools row"></div><div class="results"></div></div><div class="detail"></div></div>
 </div>
 </div>
+<section class="cinema" inert aria-label="幕间模式">
+<div class="projection row up"><button class="endShow">← 返回</button><span>幕间　/　INTERLUDE</span></div>
+<div class="shot"><div class="still"></div><div class="subtitle" aria-live="polite"></div></div>
+<div class="projection row down"><span class="sceneNum"></span><button class="again">换一幕　→</button></div>
+</section>
 <section class="stylePanel" hidden aria-label="外观试衣间">
   <div class="row"><h2>外观试用</h2><button class="styleClose push" aria-label="取消预览">✕</button></div>
   <div class="themes">
-    <button value="original">跟随系统</button><button value="paper">暖纸</button>
+    <button value="original">日光</button><button value="paper">暖纸</button>
     <button value="night">夜场</button><button value="clean">银幕</button>
   </div>
-  <label>配色<select id="palette"><option value="system">原版 · 跟随系统</option><option value="paper">米白 × 茶棕</option><option value="night">深蓝 × 琥珀</option><option value="clean">雾白 × 靛蓝</option></select></label>
+  <label>配色<select id="palette"><option value="system">日光 · 灰绿</option><option value="paper">米白 × 茶棕</option><option value="night">深蓝 × 琥珀</option><option value="clean">雾白 × 靛蓝</option></select></label>
   <label>标题字体<select id="font"><option value="song">宋体</option><option value="kai">楷体</option><option value="sans">苹方</option></select></label>
   <label>界面图标<select id="stroke"><option value="normal">标准线条</option><option value="fine">细线条</option><option value="bold">粗线条</option></select></label>
   <label>切换动效<select id="motion"><option value="classic">原版</option><option value="fade">缓慢淡入</option><option value="slide">轻快上移</option><option value="none">关闭</option></select></label>

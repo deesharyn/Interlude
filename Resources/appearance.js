@@ -4,7 +4,7 @@
   // Dialogue excerpts in the language spoken on screen. Titles stay in Chinese.
   const films = [
     ['我觉得，我也老了。','一一',2000,'zh-Hans'],
-    ['不如我哋由頭嚟過。','春光乍泄',1997,'yue-Hant'],
+    ['不如我们从头再来吧。','春光乍泄',1997,'zh-Hans'],
     ['我是假霸王，你是真虞姬。','霸王别姬',1993,'zh-Hans'],
     ['我就像这个世界一样！','牯岭街少年杀人事件',1991,'zh-Hans'],
     ['张慧科，你跑到哪儿去了？','一个都不能少',1999,'zh-Hans'],
@@ -22,6 +22,7 @@
     ['I wanted it to be you.','电子情书',1998,'en'],
     ['Rome. By all means, Rome.','罗马假日',1953,'en']
   ];
+const trans=['','','','','','你好吗？我很好。','你叫什么名字？','发生过的事不会忘，只是暂时想不起来。','你在广岛什么也没看见。','回头看看。','你眼睛真好看，知道吗？','亲爱的，你要赶不上飞机了。','来蒙托克找我。','我们总还有巴黎。','我只是不知道，自己该成为什么样的人。','要是我知道怎么才能放下你就好了。','我一直盼着那个人是你。','罗马。当然是罗马。']
   const presets = {
     original:['system','song','normal','classic'],
     paper:['paper','song','fine','fade'],
@@ -71,6 +72,7 @@
     q('.filmline').textContent=text;
     q('.filmline').classList.toggle('long',text.length>(['en','fr'].includes(lang) ? 32 : 17));
     q('.credit').textContent='《'+film+'》 · '+year;
+    q('.translation').textContent=trans[index];
     animate(q('.filmline'));
     save();
   }

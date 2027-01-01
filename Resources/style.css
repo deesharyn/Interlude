@@ -1,5 +1,4 @@
-
-#shixidesk{color-scheme:light dark;--paper:#faf9f5;--pane:#f0efe7;--sheet:#fffefb;--ink:#292f2a;--sub:#6e756c;--rule:#e1e1d8;--pine:#285948;--mist:#dfe9df;--gold:#af612c;--round:12px;--song:"Songti SC","STSong","Noto Serif CJK SC",serif;position:relative;isolation:isolate;color:var(--ink);background:var(--paper);font:13px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;border:1px solid var(--rule);border-radius:16px;overflow:hidden;container:studio / inline-size}
+#shixidesk{color-scheme:light dark;--paper:light-dark(#faf9f5,#242725);--pane:light-dark(#f0efe7,#1d211f);--sheet:light-dark(#fffefb,#2c302d);--ink:light-dark(#292f2a,#eeeae1);--sub:light-dark(#6e756c,#b6bcb3);--rule:light-dark(#e1e1d8,#424840);--pine:light-dark(#285948,#abd3b6);--mist:light-dark(#dfe9df,#31493e);--gold:light-dark(#af612c,#f1b078);--round:12px;--song:"Songti SC","STSong","Noto Serif CJK SC",serif;position:relative;isolation:isolate;color:var(--ink);background:var(--paper);font:13px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;border:1px solid var(--rule);border-radius:16px;overflow:hidden;container:studio / inline-size}
 #shixidesk *{box-sizing:border-box}
 #shixidesk :is(input,select,button,textarea){color:inherit;font:inherit;background:transparent;border:none;min-width:0;margin:0}
 #shixidesk button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;padding:6px;cursor:pointer;transition:background .15s}
@@ -79,7 +78,7 @@
 #shixidesk .grid{align-items:stretch}
 #shixidesk .kind small{margin-left:auto}
 #shixidesk [hidden]{display:none!important}
-#shixidesk .landing{min-height:690px;background:radial-gradient(ellipse at 80% 0%,#efe8d970,transparent 62%),var(--paper);padding-bottom:34px}
+#shixidesk .landing{min-height:690px;background:radial-gradient(ellipse at 80% 0%,light-dark(#efe8d970,#37382b60),transparent 62%),var(--paper);padding-bottom:34px}
 #shixidesk .navline{padding:0 3.6%;height:68px;gap:14px}
 #shixidesk .wordmark{font:700 24px var(--song);letter-spacing:3px;color:var(--pine)}
 #shixidesk .navline .ic{width:20px;height:20px}
@@ -133,41 +132,300 @@
 #shixidesk .desk{width:87%}
 @container studio (max-width:620px){#shixidesk .wordmark{display:flex}#shixidesk .desk{width:91%}#shixidesk .greeting h2{font-size:clamp(19px,4.4cqw,24px)}}
 @container desk (min-width:430px) and (max-width:590px){#shixidesk .landscape{width:32%}#shixidesk .shortcuts{gap:1%}#shixidesk .shortcuts button{padding-inline:6px}}
-
-@media(prefers-color-scheme: dark){
-#shixidesk{color-scheme:light dark;--paper:#242725;--pane:#1d211f;--sheet:#2c302d;--ink:#eeeae1;--sub:#b6bcb3;--rule:#424840;--pine:#abd3b6;--mist:#31493e;--gold:#f1b078;--round:12px;--song:"Songti SC","STSong","Noto Serif CJK SC",serif;position:relative;isolation:isolate;color:var(--ink);background:var(--paper);font:13px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;border:1px solid var(--rule);border-radius:16px;overflow:hidden;container:studio / inline-size}
-#shixidesk .landing{min-height:690px;background:radial-gradient(ellipse at 80% 0%,#37382b60,transparent 62%),var(--paper);padding-bottom:34px}
+#shixidesk .landing{position:relative;isolation:isolate;overflow-x:hidden;background:radial-gradient(ellipse at 58% 15%,light-dark(#fffef8,#30342f),var(--paper) 63%);--flow:560ms cubic-bezier(.2,.72,.22,1)}
+#shixidesk .navline{height:55px;position:relative;z-index:4;gap:12px}
+#shixidesk .navline .today{font-size:12px;letter-spacing:1px}
+#shixidesk .finder{display:flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:20px;padding:0 10px;background:var(--sheet);color:var(--sub);transition:opacity var(--flow),filter var(--flow),transform var(--flow)}
+#shixidesk .finder input{width:116px;outline:0;height:31px;font-size:12px}
+#shixidesk .finder button{padding:1px}
+#shixidesk .finder .ic{width:15px;height:15px}
+#shixidesk .finder:focus-within{border-color:var(--pine)}
+#shixidesk .desk{margin:0 auto;width:80%;max-width:632px;position:relative;pointer-events:none}
+#shixidesk .greeting{height:222px;justify-content:end;align-items:center;text-align:center;padding-bottom:22px;z-index:2;transition:transform var(--flow),filter var(--flow),opacity var(--flow)}
+#shixidesk .greeting:before{content:"";position:absolute;inset:22% -2% 0;z-index:-1;background:radial-gradient(ellipse 52% 54%,var(--paper) 4%,transparent 100%)}
+#shixidesk .greeting h2{font:500 clamp(23px,3.55cqw,31px)/1.28 var(--song);max-width:79%;letter-spacing:.5px;text-wrap:balance;margin:0}
+#shixidesk .greeting h2:is(:lang(en),:lang(fr)){font:italic 400 clamp(22px,3.9cqw,34px)/1.24 Georgia,serif;letter-spacing:-.7px}
+#shixidesk .greeting h2:lang(ja){font-family:"Hiragino Mincho ProN",serif}
+#shixidesk .greeting h2.long{font-size:clamp(18px,2.95cqw,25px)}
+#shixidesk .creditRow{margin-top:10px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--sub)}
+#shixidesk .translation:not(:empty){padding-left:10px;border-left:1px solid var(--rule);margin-left:4px;font-size:12px;max-width:100%}
+#shixidesk .creditRow button{padding:4px;pointer-events:auto;color:var(--pine)}
+#shixidesk .lower{pointer-events:auto;position:relative;transition:transform var(--flow),opacity var(--flow),filter var(--flow)}
+#shixidesk .compose{padding:17px 18px 13px}
+#shixidesk .compose textarea{height:73px}
+#shixidesk .shortcuts{padding:18px 0 26px}
+#shixidesk .recent button{padding-block:12px}
+#shixidesk .stringZone{position:absolute;inset:55px 0 auto;height:172px;cursor:zoom-in;transition:transform var(--flow);perspective:1050px}
+#shixidesk .twine{position:absolute;left:-1%;width:102%;height:98px;top:0;overflow:visible;filter:drop-shadow(0 2px 1px #46250720)}
+#shixidesk .print{position:absolute;left:var(--x);top:var(--y);width:var(--w);padding:0;display:block;aspect-ratio:1 / 1.2;border-radius:1px;transform-origin:50% 0;transform:translateX(-50%) rotateY(var(--tilt)) rotate(var(--angle));transition:filter var(--flow),opacity var(--flow),transform var(--flow),box-shadow var(--flow);background:linear-gradient(128deg,#fffef6,#f5f0e6);box-shadow:0 1px 2px #30230f2b,2px 9px 13px -5px #1e190e36,10px 18px 31px -17px #19130455;cursor:inherit;z-index:1}
+#shixidesk .photo{background-image:var(--film);position:absolute;inset:5% 6% auto;aspect-ratio:1;background-size:304% 203%;background-position:var(--pos);box-shadow:inset 0 0 2px #140f0544}
+#shixidesk .peg{position:absolute;width:clamp(6px,1.1cqw,11px);height:24%;top:-11%;left:47%;background:linear-gradient(90deg,#92603a 0%,#e7b578 16%,#f0c993 60%,#c28a55 86%,#88552f);border-radius:1px 1px 2px 2px;transform:rotate(var(--pin));box-shadow:1px 2px 3px #482d1666,1px 1px #a66f38}
+#shixidesk .peg:before{content:"";position:absolute;left:-12%;right:-12%;top:47%;height:9%;border-radius:30%;background:linear-gradient(#665542,#eadabd,#534535)}
+#shixidesk .print i{position:absolute;bottom:5%;font:italic clamp(7px,1.24cqw,11px) Georgia,serif;letter-spacing:1px;left:0;right:0;color:#786f60;text-align:center}
+#shixidesk .distant{opacity:.32;filter:blur(5px) saturate(.69)}
+#shixidesk .far{opacity:.18;filter:blur(8px) saturate(.6)}
+#shixidesk .landing:is(.peeking,.entered) .print{opacity:1;filter:none}
+#shixidesk .landing:is(.peeking,.entered) .print:hover{transform:translateX(-50%) rotate(0) scale(1.07);z-index:4;box-shadow:0 18px 28px -8px #160f034d}
+#shixidesk .landing:is(.peeking,.entered) :is(.greeting,.finder,.lower){filter:blur(7px);transform:translateY(55px);opacity:.19;pointer-events:none}
+#shixidesk .landing.peeking .lower{opacity:.45;transform:translateY(47px);filter:blur(4px)}
+#shixidesk .landing.peeking .finder{transform:translateY(18px)}
+#shixidesk .landing.peeking .creditRow button{pointer-events:none}
+#shixidesk .landing.entered :is(.desk,.finder,.today,[data-a=prefs]){opacity:0;pointer-events:none;visibility:hidden;transition:opacity .46s,visibility 0s .52s}
+#shixidesk .landing.entered{overflow:hidden}
+#shixidesk .landing.entered .stringZone{cursor:pointer;transform:translateY(5px)}
+#shixidesk .landing.entered .print[aria-pressed=true]{box-shadow:0 0 0 2px var(--pine),0 9px 20px #18150c33}
+#shixidesk .landing.entered .print[aria-pressed=false]:not(:hover){opacity:.73}
+#shixidesk .galleryView{position:absolute;inset:0;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,visibility 0s .4s}
+#shixidesk .entered .galleryView{opacity:1;visibility:visible;transition:opacity .5s .24s}
+#shixidesk .galbar{position:absolute;top:10px;left:3%;right:3%;justify-content:space-between;z-index:6}
+#shixidesk .entered .galleryView button{pointer-events:auto}
+#shixidesk .stage{position:absolute;inset:290px 0 auto;display:flex;justify-content:center;align-items:center;gap:5%;transform:translateY(24px);transition:transform .58s .15s}
+#shixidesk .entered .stage{transform:none}
+#shixidesk .largePrint{position:relative;width:min(61%,333px);aspect-ratio:1/1.15;background:#fffdf6;box-shadow:0 12px 30px #160f0324,0 1px 4px #160f0314;transform:rotate(-1deg);color:#4f493c}
+#shixidesk .largePrint .photo{inset:4% 4.5% auto}
+#shixidesk .caption{position:absolute;left:6%;right:6%;bottom:4.5%;font:500 17px var(--song);display:flex;justify-content:space-between;align-items:baseline}
+#shixidesk .caption em{font:italic 13px Georgia,serif}
+#shixidesk .stage button{border-radius:50%;border:1px solid var(--rule);width:42px;height:42px;font-size:20px;background:var(--sheet)}
+#shixidesk .galleryView .stage button:hover{background:var(--mist)}
+#shixidesk .wallHint{position:absolute;top:260px;left:50%;transform:translate(-50%,12px);background:var(--pine);color:var(--sheet);padding:6px 16px;border-radius:30px;opacity:0;pointer-events:none;transition:opacity .3s,transform .4s;white-space:nowrap}
+#shixidesk .peeking .wallHint{opacity:1;transform:translate(-50%,0)}
+@container desk (max-width:640px){
+#shixidesk .desk{width:90%}
+#shixidesk .greeting{height:205px;padding-bottom:15px}
+#shixidesk .greeting h2{max-width:92%}
+#shixidesk .print i{display:none}
+#shixidesk .stringZone{height:151px}
+#shixidesk .wallHint{top:225px}
+#shixidesk .stage{top:250px}
+#shixidesk .today{display:none}
+#shixidesk .navline{gap:6px}
+#shixidesk .finder input{width:85px}
 }
-html,body{margin:0;background:#f0efe7}
-#shixidesk{border:0;border-radius:0}
-#shixidesk .frame,#shixidesk .landing{height:100vh;min-height:0}
-#shixidesk .body{height:calc(100vh - 66px)}
-#shixidesk .modal{max-height:calc(100vh - 60px)}
-#shixidesk .desk{margin-top:clamp(0px,calc(15vh - 90px),110px)}
-#shixidesk .rail{user-select:none}
-#shixidesk .tagin{min-width:0}
-#shixidesk .quote{font-size:17px}
-#shixidesk .lineTitle{min-width:0}
-#shixidesk .meta{flex-wrap:wrap}
-#shixidesk .detail{width:clamp(296px,31cqw,420px)}
-#shixidesk .tile .inside{height:100%;display:flex;flex-direction:column}
-#shixidesk .tile .tags{margin-top:auto}
-#shixidesk .list .tile .tags{margin-top:4px}
-#shixidesk .grid .tile:has(.art) .inside{height:auto}
-#shixidesk .grid .tile:has(.art) .quote{min-height:0}
-#shixidesk .tile .kind{flex-wrap:wrap}
-#shixidesk .tile .kind small{font-size:11px}
+@container desk (max-width:480px){
+#shixidesk .stringZone{height:118px}
+#shixidesk .greeting{height:220px}
+#shixidesk .greeting h2{max-width:100%;font-size:20px}
+#shixidesk .creditRow{gap:2px;font-size:11px}
+#shixidesk .translation:not(:empty){border:none;padding:0;margin:0;font-size:11px}
+#shixidesk .wordmark{font-size:18px}
+#shixidesk .stage{gap:2%}
+#shixidesk .caption{font-size:13px}
+#shixidesk .wallHint{top:205px}
+}
+@media(prefers-reduced-motion:reduce){#shixidesk *{transition:none!important;animation:none!important}}
+#shixidesk .landing.entered .navline{visibility:hidden;pointer-events:none}
+#shixidesk .stringZone .print:hover{background:linear-gradient(128deg,#fffef6,#f5f0e6)}
+#shixidesk .landing .greeting h2{max-width:min(53cqw,100%);text-shadow:0 1px 6px var(--paper)}
+#shixidesk .landing .creditRow{max-width:55cqw;line-height:1.55}
+#shixidesk .landing.peeking .greeting{transform:translateY(75px);opacity:.07}
+#shixidesk .landing.peeking .greeting:before{opacity:0}
+#shixidesk .landing.peeking{overflow:hidden}
+#shixidesk .stringZone{z-index:1}
+#shixidesk .desk{z-index:2}
+#shixidesk .galleryView{z-index:3}
+#shixidesk .landing.entered .desk{z-index:0}
+#shixidesk .landing .wallHint{z-index:3}
+#shixidesk .landing .greeting h2.long{font-size:clamp(18px,2.9cqw,25px)}
+#shixidesk .landing .greeting h2:is(:lang(en),:lang(fr)){letter-spacing:0}
+@container desk (max-width:640px){
+#shixidesk .landing .creditRow{max-width:96%;gap:4px}
+#shixidesk .landing .greeting{height:237px;padding-bottom:19px}
+#shixidesk .landing .greeting h2{max-width:56cqw}
+#shixidesk .landing .greeting h2.long{font-size:18px}
+#shixidesk .stage{top:245px}
+}
+@container desk (max-width:480px){
+#shixidesk .landing .greeting{height:260px}
+#shixidesk .landing .greeting h2{max-width:92%;font-size:20px}
+#shixidesk .landing .greeting h2.long{font-size:17px}
+#shixidesk .landing .creditRow{max-width:100%}
+#shixidesk .translation:not(:empty){order:3;flex-basis:100%}
+#shixidesk .wallHint{top:215px}
+}
+#shixidesk{--film:url(diary.jpg)}
+#shixidesk{color-scheme:light;--paper:#faf6ec;--pane:#edece0;--sheet:#fffdf6;--ink:#323c31;--sub:#646a5a;--rule:#dadacc;--pine:#45664f;--mist:#d9e1ce;--gold:#915235;--accent:#486851;--filter:saturate(.68) sepia(.17) contrast(.91) brightness(1.03)}
+#shixidesk .brand span{font:600 21px/1.1 var(--song);letter-spacing:3px}
+#shixidesk .brand small{display:block;font:9px/1.6 Georgia;letter-spacing:1.6px;color:var(--pine)}
+#shixidesk .rail .group{font-size:10px;letter-spacing:1.6px;margin-top:15px}
+#shixidesk .rail .indexno{font:italic 13px Georgia;color:var(--sub);width:17px}
+#shixidesk .ic{stroke-width:1.4}
+#shixidesk .rail .on{box-shadow:inset 2px 0 var(--pine)}
+#shixidesk .rail .foot button{font-size:12px}
+#shixidesk .navline .today{font:12px var(--song);letter-spacing:1px}
+#shixidesk .landing .print .photo{filter:var(--filter);transition:filter var(--flow)}
+#shixidesk .landing:is(.peeking,.entered) .print .photo{filter:none}
+#shixidesk .landing:is(.peeking,.entered) .print{background:#fff8e8}
+#shixidesk .landing .print{background:#f6eddb}
+#shixidesk .landing .distant{filter:blur(3px);opacity:.45}
+#shixidesk .landing .far{filter:blur(6px);opacity:.24}
+#shixidesk .landing:is(.peeking,.entered) .print{filter:none;opacity:1}
+#shixidesk .landing .print:not(:hover){translate:var(--sway,0) 0;transition:filter var(--flow),opacity var(--flow),translate .9s ease-out,transform var(--flow)}
+#shixidesk .greeting:before{inset:15% -1% -6%;background:radial-gradient(ellipse 55% 51%,var(--paper) 3%,transparent 100%)}
+#shixidesk .landing .greeting h2{font-weight:500;max-width:53cqw}
+#shixidesk .greeting{height:232px;padding-bottom:27px}
+#shixidesk .landing .stringZone{height:158px}
+#shixidesk .compose{border-radius:12px}
+#shixidesk .compose textarea{font:16px/1.8 var(--song)}
+#shixidesk .compose textarea::placeholder,#shixidesk input::placeholder{color:var(--sub);opacity:.85}
+#shixidesk .primary{background:var(--accent);color:#fffaf2}
+#shixidesk .primary:hover{filter:brightness(1.15)}
+#shixidesk .recent .dot{background:var(--pine);width:5px;height:5px}
+#shixidesk .recentHead b{font:600 17px var(--song)}
+#shixidesk .recent button{padding-block:11px}
+#shixidesk .shortcuts{padding:15px 0 23px}
+#shixidesk .shortcuts button{font-size:13px}
+#shixidesk .cinemaBtn{font-size:12px;color:var(--pine);gap:5px;white-space:nowrap}
+#shixidesk .cinemaBtn svg{width:16px;height:16px}
+#shixidesk .frame{transition:opacity .5s,filter .5s}
+#shixidesk.screening .frame{opacity:0;filter:blur(8px)}
+#shixidesk .cinema{position:absolute;inset:0;display:flex;align-items:center;background:#101111;color:#fffaf2;visibility:hidden;opacity:0;transition:opacity .6s,visibility 0s .61s;z-index:10}
+#shixidesk.screening .cinema{opacity:1;visibility:visible;transition:opacity .6s}
+#shixidesk .shot{position:relative;width:100%;height:min(49cqw,515px);min-height:300px;overflow:hidden;display:flex;align-items:end;justify-content:center;text-align:center}
+#shixidesk .still{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100%,305px);aspect-ratio:1;background-image:var(--film);background-size:304% 203%;background-position:var(--pos);filter:var(--filter)}
+#shixidesk .shot:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#040605b5)}
+#shixidesk .subtitle{z-index:1;font:500 clamp(17px,2.4cqw,26px)/1.7 var(--song);text-shadow:0 1px 7px #000;margin:0 9% 5%;overflow-wrap:anywhere;max-height:78%;overflow:auto;white-space:pre-line}
+#shixidesk .projection{position:absolute;left:4%;right:4%;justify-content:space-between;color:#f6e8d0;font-size:12px;letter-spacing:2px}
+#shixidesk .projection.up{top:5%}
+#shixidesk .projection.down{bottom:5%}
+#shixidesk .projection button{border:1px solid #ffffff4a;padding:8px 14px}
+#shixidesk .projection button:hover{color:white;background:#ffffff20}
+#shixidesk .landing{background:radial-gradient(ellipse at 69% 1%,#fffdf5 0%,transparent 52%),linear-gradient(133deg,#e7e6d5,#fbf7ec 55%,#ede6d8)}
+#shixidesk .landing:before{content:"";pointer-events:none;position:absolute;inset:0;z-index:-1}
+#shixidesk .landing:before{background:linear-gradient(115deg,transparent 9%,#77816526 9% 13%,transparent 13% 30%,#686d5224 30% 35%,transparent 35% 58%,#7c87671f 58% 63%,transparent 63%),linear-gradient(19deg,transparent 57%,#8881541a 57% 61%,transparent 61%);filter:blur(13px);animation:windowshine 23s ease-in-out infinite alternate}
+@keyframes windowshine{to{transform:translateX(4%) scale(1.06);opacity:.55}}
+#shixidesk .compose{background:#fffdf5e3;box-shadow:0 9px 30px #4b402215;border-color:#e4decd}
+#shixidesk .rail{background:linear-gradient(155deg,#f3f2e9,#e6e8db)}
+#shixidesk .greeting h2:is(:lang(en),:lang(fr)){font:italic 34px/1.25 Palatino,Georgia,serif;color:#374f3d}
+#shixidesk .compose .primary{border-radius:30px}
+#shixidesk .landing.peeking .print:hover{animation:paperSwing 1.5s ease-out}
+@keyframes paperSwing{0%{rotate:0deg}18%{rotate:4deg}45%{rotate:-2.5deg}76%{rotate:1deg}100%{rotate:0deg}}
+#shixidesk .greeting h2.long{font-size:clamp(19px,2.7cqw,24px)}
+@container desk (max-width:620px){
+#shixidesk .greeting{height:240px}
+#shixidesk .navline{gap:4px}
+#shixidesk .finder input{width:76px}
+#shixidesk .cinemaBtn{font-size:11px}
+#shixidesk .landing .greeting h2{font-size:22px;letter-spacing:0}
+#shixidesk .landing .greeting h2.long{font-size:17px}
+#shixidesk .landing .creditRow{max-width:98%}
+#shixidesk .finder{padding:0 5px}
+#shixidesk .shortcuts{gap:0;justify-content:space-between}
+#shixidesk .shortcuts button{padding:8px 2px}
+}
+@container desk (max-width:470px){
+#shixidesk .landing .greeting h2{max-width:94%}
+#shixidesk .greeting{height:260px}
+#shixidesk .navline{padding:0 6px}
+#shixidesk .finder input{width:57px}
+#shixidesk .cinemaBtn svg{display:none}
+#shixidesk .wordmark{font-size:15px;gap:3px}
+#shixidesk .wordmark svg{width:20px}
+#shixidesk .wordmark{letter-spacing:1px}
+#shixidesk .navline button{padding-inline:3px}
+#shixidesk .landing .stringZone{height:131px}
+}
+@media(prefers-reduced-motion:reduce){#shixidesk *{transition:none!important;animation:none!important}}
 
-#shixidesk :is(.brand,.wordmark){gap:5px;line-height:1.15;padding:0}
-#shixidesk :is(.brand,.wordmark) small{display:block;font:600 9px/1.65 -apple-system,sans-serif;letter-spacing:1.6px;color:var(--pine)}
+#shixidesk{--ink:#30372e;--pine:#425d4a;--sub:#686956;--rule:#d9d6c8;--paper:#f9f6ee;--sheet:#fffef8;--pane:#eeeee5;--mist:#dfe5d8;--accent:#415d49;--filter:saturate(.74) contrast(.94) sepia(.09);border-radius:10px}
+#shixidesk .frame{grid-template-columns:174px minmax(0,1fr)}
+#shixidesk .rail{background:linear-gradient(160deg,#eceee4,#eeeee7 63%,#e4e8dc);border:none;padding-inline:15px}
+#shixidesk .brand{margin:8px 0 18px;gap:10px}
+#shixidesk .rail .group{font-size:11px;letter-spacing:2px;margin-top:24px;margin-bottom:9px}
+#shixidesk .rail button{padding:6px 8px;font-size:13px;border-radius:2px;gap:13px}
+#shixidesk .rail .on{box-shadow:none;background:none;color:#244a31;font-weight:650}
+#shixidesk .rail .on:before{content:"";height:16px;width:2px;margin:0 -5px 0 -10px;background:#4f7350}
+#shixidesk .rail .indexno{font:11px ui-monospace,monospace;color:#737764}
+#shixidesk .rail small{font-size:11px;opacity:.8}
+#shixidesk .rail .foot{border:0}
+#shixidesk .landing{background:linear-gradient(118deg,#e8e6d9 0%,#faf8f0 21%,#fffaf1 63%,#ecebde 100%);--flow:610ms cubic-bezier(.24,.68,.23,1)}
+#shixidesk .landing:before{opacity:.85;background:linear-gradient(122deg,transparent 17%,#898c6f2e 17% 20%,transparent 20% 49%,#6d735620 49% 53%,transparent 53%),linear-gradient(20deg,transparent 71%,#83805d29 71% 75%,transparent 75%);filter:blur(13px);animation:windowshine 34s ease-in-out infinite alternate}
+#shixidesk .navline{padding-inline:4%;gap:17px}
+#shixidesk .today{font:12px var(--song);letter-spacing:.12em}
+#shixidesk .finder{background:none;border:none;border-radius:0;padding:0 2px;gap:3px}
+#shixidesk .finder input{width:79px;transition:width .28s}
+#shixidesk .finder input:focus{width:128px}
+#shixidesk .finder:focus-within{border-bottom:1px solid var(--pine)}
+#shixidesk .cinemaBtn svg{display:none}
+#shixidesk .twine{opacity:.82;filter:saturate(.6) drop-shadow(2px 4px 2px #7763453b)}
+#shixidesk .landing .print{background:linear-gradient(120deg,#fdfbf2,#ebe7d9);box-shadow:1px 1px 1px #76654e54,4px 7px 6px -4px #61491e34,11px 16px 19px -9px #6955303b;transform:translateX(-50%) rotateY(var(--tilt)) rotate(var(--angle));transform-origin:var(--axis) 1%;animation:none}
+#shixidesk .landing:is(.peeking,.entered) .print:hover{animation:none;transform:translateX(-50%) rotateY(0deg) rotate(var(--angle)) scale(1.035)}
+#shixidesk .peg{left:calc(var(--axis) - 4px);width:clamp(5px,.99cqw,9px);height:clamp(15px,3.7cqw,33px);top:clamp(-15px,-1.8cqw,-7px);background:linear-gradient(90deg,#a07a50,#dec39b 18%,#c39b69 23%,#eed2a3 33%,#dfbe8c 71%,#ad8356 80%,#806045);box-shadow:1px 2px 3px #3025185e}
+#shixidesk .peg:after{content:"";position:absolute;inset:39% 8% auto auto;border-radius:50%;width:48%;aspect-ratio:1;border:1px solid #826444;background:#bb9d75}
+#shixidesk .landing .print:nth-of-type(1){z-index:2}
+#shixidesk .landing .print:nth-of-type(2){aspect-ratio:1/1.11}
+#shixidesk .landing .print:nth-of-type(4){aspect-ratio:1/.93}
+#shixidesk .landing .print:nth-of-type(4) .photo{aspect-ratio:1.24;background-size:304% 248%}
+#shixidesk .landing .print:nth-of-type(6){z-index:3}
+#shixidesk .print .photo{inset:4.6% 5.5% auto}
+#shixidesk .landing .distant{filter:blur(1.7px);opacity:.63}
+#shixidesk .landing .far{filter:blur(5px);opacity:.27}
+#shixidesk .landing:is(.peeking,.entered) .print{filter:none;opacity:1}
+#shixidesk .landing.entered .print[aria-pressed=false]:not(:hover){opacity:.66}
+#shixidesk .landing.entered .stringZone{transform:translateY(4px) scale(.93)}
+#shixidesk .desk{width:77%;max-width:613px}
+#shixidesk .greeting{height:245px;padding-bottom:31px}
+#shixidesk .greeting:before{inset:22% -6% -10%;background:radial-gradient(ellipse closest-side,#faf8f1eb,transparent 100%)}
+#shixidesk .landing .greeting h2{font:500 clamp(23px,3.7cqw,32px)/1.47 var(--song);letter-spacing:.055em;max-width:56cqw;text-shadow:0 1px 9px #fffaf1}
+#shixidesk .landing .greeting h2:is(:lang(en),:lang(fr)){font:400 clamp(24px,4.1cqw,36px)/1.17 Baskerville,Georgia,serif;letter-spacing:-.012em}
+#shixidesk .landing .greeting h2:lang(ja){font-family:"Hiragino Mincho ProN","YuMincho",serif;font-weight:400;font-size:clamp(19px,3.45cqw,29px);letter-spacing:.01em}
+#shixidesk .landing .greeting h2.long{font-size:clamp(18px,2.7cqw,23px)}
+#shixidesk .creditRow{margin-top:8px;font-size:12px;gap:7px}
+#shixidesk .translation:not(:empty){font:12px/1.5 var(--song)}
+#shixidesk .compose{border:0;border-bottom:1px solid #abb29e;border-radius:0;background:#fffef895;box-shadow:none;padding:16px 16px 12px}
+#shixidesk .compose:focus-within{background:#fffef9;border-color:var(--pine)}
+#shixidesk .compose textarea{height:66px;font:15px/1.8 -apple-system,"PingFang SC",sans-serif}
+#shixidesk .compose select{background:none}
+#shixidesk .compose .primary{border-radius:3px;padding:7px 17px}
+#shixidesk .shortcuts{justify-content:flex-start;gap:26px;padding:13px 0 32px}
+#shixidesk .shortcuts button{padding:7px 2px;font-size:13px;color:var(--pine)}
+#shixidesk .shortcuts svg{display:none}
+#shixidesk .shortcuts button:hover{background:none;text-decoration:underline;text-underline-offset:5px}
+#shixidesk .recentHead{padding-bottom:5px;border:0}
+#shixidesk .recentHead b{font-weight:500;letter-spacing:.1em}
+#shixidesk .recent button{border:none;gap:17px;padding:11px 0}
+#shixidesk .recent .dot{display:none}
+#shixidesk .recent .lineTitle{font-size:15px}
+#shixidesk .recent small:last-child{font:12px Georgia,serif;letter-spacing:1px}
+#shixidesk .largePrint{transition:transform .5s}
+#shixidesk .landing.entered .stage{transition:transform .68s .11s;transform:scale(1)}
+#shixidesk .landing:not(.entered) .stage{transform:translateY(-45px) scale(.83)}
+#shixidesk .galleryView .caption{justify-content:center;letter-spacing:.13em}
+#shixidesk .landing .wallHint{font-size:12px;color:var(--pine);background:none;top:260px}
+#shixidesk .landing.peeking .lower{opacity:.23}
+#shixidesk .landing.peeking .greeting{transition-delay:0s}
+#shixidesk .landing.peeking .print{transition-delay:.07s}
+#shixidesk .landing.peeking .lower{transition-delay:.04s}
+@container studio (max-width:840px){#shixidesk .frame{grid-template-columns:145px minmax(0,1fr)}#shixidesk .rail{padding-inline:10px}}
+@container desk (max-width:700px){#shixidesk .desk{width:87%}#shixidesk .landing .greeting h2{max-width:62cqw}#shixidesk .landing .creditRow{max-width:82cqw}#shixidesk .greeting{padding-bottom:24px}#shixidesk .navline{gap:7px}}
+@container desk (max-width:480px){#shixidesk .desk{width:91%}#shixidesk .greeting{height:265px;padding-bottom:20px}#shixidesk .landing .greeting h2{max-width:90%;font-size:21px}#shixidesk .landing .greeting h2.long{font-size:17px}#shixidesk .finder input{width:54px}#shixidesk .finder input:focus{width:67px}#shixidesk .navline{padding:0 5px;gap:3px}#shixidesk .shortcuts{justify-content:space-between;gap:0;padding-bottom:20px}#shixidesk .compose{padding:12px}#shixidesk .recent button{gap:8px}#shixidesk .landing .stringZone{height:135px}#shixidesk .wallHint{top:213px}}
 
-/* Interlude 1.2 — heading and style preview */
-#shixidesk .greeting{min-height:155px;padding:10px 0 16px}
-#shixidesk .greeting .filmline{font-size:clamp(23px,3.7cqw,30px);max-width:62%;line-height:1.44;text-wrap:balance;overflow-wrap:anywhere;margin:9px 0 4px}
-#shixidesk .greeting .filmline.long{font-size:clamp(20px,3.2cqw,25px)}
-#shixidesk .filmMeta{font-size:13px;color:var(--sub);gap:6px}
-#shixidesk .changeLine{font:19px/1 -apple-system;padding:4px 7px}
-#shixidesk .landscape{width:36%;bottom:12px}
+#shixidesk .frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 3px 10px}
+#shixidesk .frames button{display:flex;align-items:end;justify-content:start;aspect-ratio:1;width:100%;border-radius:3px;background-size:304% 203%;color:white;text-shadow:0 1px 3px black;font-size:12px;padding:6px}
+#shixidesk .frames button[aria-pressed=true]{outline:2px solid var(--pine);outline-offset:3px}
+#shixidesk .arrange{margin:12px 0 8px;font-size:13px}
+#shixidesk .modal button:disabled{opacity:.38}
+#shixidesk .galbar .manage{color:var(--pine);background:var(--sheet);border:1px solid var(--rule);border-radius:6px}
+#shixidesk .rail .group button{color:var(--pine);padding:3px}
+#shixidesk .rail .group{flex-shrink:0}
+#shixidesk .compose select{max-width:32%}
+#shixidesk .results .blank{grid-column:1/-1;text-align:center;padding:65px 0}
+#shixidesk .blank button{margin:14px auto}
+#shixidesk .destination{margin-top:14px;color:var(--pine);font-size:13px;overflow-wrap:anywhere}
+#shixidesk .modal label{min-width:0}
+#shixidesk .caption span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shixidesk .modal input[hidden]{display:none}
+@container desk (max-width:450px){#shixidesk .galbar b{display:none}}
+#shixidesk .sceneCover{border:1px dashed var(--rule);border-radius:8px;padding:9px 12px;margin:12px 0 6px;background:var(--pane)}
+#shixidesk .sceneCover.over{border-color:var(--pine)}
+#shixidesk .sceneCover [hidden],#shixidesk .sceneCover[hidden]{display:none}
+#shixidesk .sceneCover button{font-size:13px;padding:4px 0}
+#shixidesk .chooseCover,#shixidesk .detail .editCover{color:var(--pine)}
+#shixidesk .coverPreview .art{height:106px;border-radius:5px;object-fit:contain;margin-bottom:6px}
+#shixidesk .coverTip{display:block;margin-top:3px;line-height:1.5}
+#shixidesk .detail .editCover{font-size:12px;margin:8px 0;padding:4px 0}
+#shixidesk .detail .art+.editCover{margin-top:-7px}
+#shixidesk .detail img.art{height:auto;max-height:280px;object-fit:contain}
+#shixidesk .grid img.art{height:auto;aspect-ratio:2.2;object-fit:cover}
 #shixidesk[data-palette=paper]{color-scheme:light;--paper:#faf3e6;--pane:#f0e5d3;--sheet:#fffdf6;--ink:#37291f;--sub:#796654;--rule:#e0d4bf;--pine:#864a2d;--mist:#f1deca;--gold:#995a18}
 #shixidesk[data-palette=night]{color-scheme:dark;--paper:#181e29;--pane:#121822;--sheet:#222b38;--ink:#f5eddf;--sub:#b7c1cd;--rule:#394452;--pine:#f1c792;--mist:#403831;--gold:#e9b274}
 #shixidesk[data-palette=clean]{color-scheme:light;--paper:#f5f6fa;--pane:#e9edf4;--sheet:#fff;--ink:#202839;--sub:#54617a;--rule:#d5dce9;--pine:#424c9a;--mist:#e1e6ff;--gold:#904925}
@@ -207,3 +465,27 @@ html,body{margin:0;background:#f0efe7}
 #shixidesk:not([data-font=sans]) .filmline:is(:lang(en),:lang(fr)){font-family:Georgia,"Times New Roman",serif;font-weight:400}
 #shixidesk .filmline:lang(ja){font-family:"Hiragino Mincho ProN","YuMincho",serif;line-break:strict}
 #shixidesk[data-font=sans] .filmline:lang(ja){font-family:"Hiragino Sans",sans-serif}
+
+body,html{margin:0;height:100%;overflow:hidden}
+#shixidesk{height:100vh;border:none;border-radius:0}
+#shixidesk .frame,#shixidesk .landing{height:100%;min-height:0}
+#shixidesk .modal{max-height:calc(100vh - 32px)}
+#shixidesk .area,#shixidesk .body{min-height:0}
+#shixidesk .rail .foot{flex-shrink:0}
+#shixidesk .landing.entered{overflow:auto}
+#shixidesk:not([data-palette=system]) :is(.rail,.compose,.finder,.navline){background:var(--pane);color:var(--ink)}
+#shixidesk:not([data-palette=system]) :is(.greeting h2,.credit,.translation,.today,.compose textarea,.rail button,.navline button,.recent button,.shortcuts button,.group){color:var(--ink)}
+#shixidesk:not([data-palette=system]) .rail button.on{background:var(--mist)}
+#shixidesk .stylePanel{z-index:8}
+#shixidesk .navline .openStyle{font-size:12px}
+@media(min-width:1250px){#shixidesk .landing .stringZone{height:190px}#shixidesk .landing .stage{top:310px}}
+#shixidesk .body{flex:1;height:auto}
+#shixidesk .grid .art{object-position:center}
+#shixidesk .coverPreview img{width:100%}
+#shixidesk .landing.entered .stage{padding-bottom:22px}
+#shixidesk[data-palette=night] .landing .greeting h2{text-shadow:none}
+#shixidesk[data-palette=night] .rail button:hover{background:var(--mist)}
+
+#shixidesk[data-palette=night] .greeting:before{background:none}
+#shixidesk[data-palette=night] .compose select{background:var(--pane)}
+#shixidesk[data-palette=night] .translation{color:var(--sub)}
